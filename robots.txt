@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://saqlain-portfolio.saqlainmushtaq555.workers.dev/sitemap.xml
+Sitemap: https://saqlyn.com/sitemap.xml
