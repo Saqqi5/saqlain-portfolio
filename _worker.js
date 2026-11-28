@@ -53,7 +53,11 @@ export default {
               'application/x-www-form-urlencoded',
           },
           body: await request.arrayBuffer(),
-          signal: AbortSignal.timeout(8000),
+          // n8n via the Quick Tunnel can be slow on a cold first hit
+          // (tunnel + n8n wake-up); 8s was too tight and made the form
+          // fail with a 502 even though n8n was fine. 25s still fits
+          // inside the Worker's request limit.
+          signal: AbortSignal.timeout(25000),
         });
         if (!res.ok) throw new Error('n8n webhook returned ' + res.status);
         return new Response(JSON.stringify({ ok: true }), {
