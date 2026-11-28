@@ -136,6 +136,7 @@ button, input, textarea, select { font: inherit; }
 .hero-stats span { padding: 1rem; border-radius: 18px; color: var(--muted); }
 .hero-stats strong { display: block; color: var(--text); font-size: 1.5rem; }
 .hero-card { position: relative; min-height: 470px; display: grid; place-items: center; }
+.hero-avatar { display: none; }
 .profile-card { position: relative; z-index: 1; padding: 2rem; border-radius: var(--radius); text-align: center; }
 .profile-image{
     width:min(260px,72vw);
@@ -282,6 +283,7 @@ input.invalid, textarea.invalid, select.invalid { border-color: var(--danger); }
   .hero-stats, .achievement-grid, .service-grid, .portfolio-grid, .expanded-grid, .testimonial-grid { grid-template-columns: 1fr; }
   .skills-grid, .lead-form { grid-template-columns: 1fr; }
   .hero-card { min-height: 380px; }
+  .hero-avatar { display: block; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line); margin-bottom: 1rem; }
   .footer-inner { display: block; }
 }
 
@@ -317,9 +319,6 @@ input.invalid, textarea.invalid, select.invalid { border-color: var(--danger); }
 .about-highlights span { border: 1px solid var(--line); background: var(--surface-2); border-radius: 999px; padding: 0.55rem 0.85rem; color: var(--muted); font-weight: 850; font-size: 0.88rem; }
 .about-copy h3 { margin: 1.4rem 0 0.7rem; font-size: 1.05rem; }
 .about-copy p a { color: var(--brand); font-weight: 800; }
-.about-what { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.about-what a { border: 1px solid var(--line); background: var(--surface-2); border-radius: 999px; padding: 0.55rem 0.85rem; color: var(--text); font-weight: 850; font-size: 0.88rem; }
-.about-what a:hover { border-color: var(--brand); }
 .about-connect { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 1.4rem; color: var(--muted); }
 .about-connect a { color: var(--brand); font-weight: 900; }
 
