@@ -163,7 +163,7 @@ button, input, textarea, select { font: inherit; }
 
 .centered { text-align: center; max-width: 780px; margin: 0 auto 2rem; }
 .service-grid, .portfolio-grid, .skills-grid, .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.service-grid .service-card:last-child, .portfolio-grid .portfolio-card:last-child, .portfolio-grid a.portfolio-card:last-child { grid-column: 2; }
+.portfolio-grid .portfolio-card:last-child, .portfolio-grid a.portfolio-card:last-child { grid-column: 2; }
 .expanded-grid { grid-template-columns: repeat(3, 1fr); }
 .service-card, .portfolio-card, .timeline-item, .achievement-card {
   border: 1px solid var(--line);
@@ -278,7 +278,7 @@ input.invalid, textarea.invalid, select.invalid { border-color: var(--danger); }
   .theme-toggle { width: 100%; border-radius: 14px; }
   .hero-grid, .split, .contact-layout { grid-template-columns: 1fr; gap: 2.2rem; }
   .section { padding: 40px 0; }
-  .service-grid .service-card:last-child, .portfolio-grid .portfolio-card:last-child, .portfolio-grid a.portfolio-card:last-child { grid-column: auto; }
+  .portfolio-grid .portfolio-card:last-child, .portfolio-grid a.portfolio-card:last-child { grid-column: auto; }
   .hero { min-height: auto; padding-top: 42px; }
   .hero-stats, .achievement-grid, .service-grid, .portfolio-grid, .expanded-grid, .testimonial-grid { grid-template-columns: 1fr; }
   .skills-grid, .lead-form { grid-template-columns: 1fr; }
