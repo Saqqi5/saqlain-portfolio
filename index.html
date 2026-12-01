@@ -25,6 +25,9 @@
     <link rel="preload" href="./styles.css" as="style" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./assets/react-bits.css" />
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three.module.min.js" } }
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -74,6 +77,7 @@
       <section class="hero section" aria-labelledby="hero-title">
         <div class="hero-bg" aria-hidden="true"></div>
         <div class="aurora-container hero-aurora" data-aurora aria-hidden="true"><canvas class="aurora-canvas"></canvas></div>
+        <div class="hero-3d" aria-hidden="true"></div>
         <div class="container hero-grid">
           <div class="hero-copy reveal">
             <img class="hero-avatar" src="./assets/images/profile.jpg" alt="Saqlain Mushtaq" width="64" height="64" />
@@ -286,5 +290,9 @@
     </footer>
     <script src="./script.js" defer></script>
     <script src="./assets/react-bits.js" defer></script>
+    <script src="./assets/vendor/gsap.min.js" defer></script>
+    <script src="./assets/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="./assets/vendor/lenis.min.js" defer></script>
+    <script src="./assets/motion.js" defer></script>
   </body>
 </html>

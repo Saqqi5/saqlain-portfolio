@@ -326,3 +326,19 @@ input.invalid, textarea.invalid, select.invalid { border-color: var(--danger); }
 a.portfolio-card { display: block; }
 
 .about-highlights span a { color: var(--text); font-weight: 900; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---- Motion layer: Three.js hero wireframe (assets/motion.js) ---- */
+.hero-3d {
+  position: absolute;
+  top: 50%;
+  left: -30px;
+  width: min(380px, 42vw);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+}
+.hero-3d canvas { display: block; width: 100%; height: 100%; }
+@media (max-width: 900px) { .hero-3d { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-3d { display: none; } }
