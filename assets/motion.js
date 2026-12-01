@@ -1,18 +1,9 @@
-/* Motion layer for saqlyn.com — Lenis smooth scroll, GSAP ScrollTrigger
-   reveals/parallax, and a lazy-loaded Three.js hero wireframe.
-   Vanilla, no bundler. Loads after gsap / ScrollTrigger / lenis.
-   - Lenis: site-wide smooth scroll (native scroll kept, so the existing
-     back-to-top button and .reveal IntersectionObserver keep working).
-   - ScrollTrigger: ONLY on elements the existing .reveal / FadeContent
-     system does not animate (.hero-bg parallax, .footer-inner entrance).
-     Nothing is double-hidden.
-   - Three.js: lazy-loaded (dynamic import via importmap) only when the
-     hero is near the viewport; simple wireframe geometry, DPR capped,
-     rendering paused off-screen / when the tab is hidden.
-   - prefers-reduced-motion: this whole file bails out early; the base
-     site (incl. the reduced-motion rules in styles.css) is untouched.
-   Brand gradient only: sky #38bdf8 -> violet #a78bfa (deeper blues in
-   light theme for contrast). No green anywhere here. */
+/* Motion layer for saqlyn.com — GSAP ScrollTrigger reveals/parallax, and
+   a lazy-loaded Three.js hero wireframe. Vanilla, no bundler.
+   NOTE (2026-12-01): Lenis smooth scroll was REMOVED — on desktop it made
+   wheel scrolling slow and delayed (every scroll took ~1.1s to finish).
+   Native scrolling is instant; anchors still jump smoothly via the
+   fallback below. ScrollTrigger / Three.js / aurora are untouched. */
 (function () {
   'use strict';
 
@@ -20,34 +11,19 @@
     window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   if (reduce) return;
 
-  /* ================= Lenis smooth scroll ================= */
-  var lenis = null;
-  if (window.Lenis) {
-    try {
-      lenis = new Lenis({ duration: 1.1, smoothWheel: true });
-      if (window.gsap) {
-        lenis.on('scroll', function () {
-          if (window.ScrollTrigger) window.ScrollTrigger.update();
-        });
-        window.gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
-        window.gsap.ticker.lagSmoothing(0);
-      } else {
-        var rafLoop = function (time) { lenis.raf(time); requestAnimationFrame(rafLoop); };
-        requestAnimationFrame(rafLoop);
-      }
-      /* Smooth-scroll in-page anchors (nav, hero CTAs, back-to-top). */
-      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-        a.addEventListener('click', function (event) {
-          var id = a.getAttribute('href');
-          if (!id || id === '#') return;
-          var target = document.querySelector(id);
-          if (!target) return; /* let the browser handle unknown anchors */
-          event.preventDefault();
-          lenis.scrollTo(target, { offset: -70 });
-        });
-      });
-    } catch (err) { lenis = null; }
-  }
+  /* ================= In-page anchors =================
+     One-off smooth jumps only (nav, hero CTAs, back-to-top) — native
+     wheel/touch scrolling stays untouched and instant. */
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (event) {
+      var id = a.getAttribute('href');
+      if (!id || id === '#') return;
+      var target = document.querySelector(id);
+      if (!target) return; /* let the browser handle unknown anchors */
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
 
   /* ================= GSAP ScrollTrigger ================= */
   if (window.gsap && window.ScrollTrigger) {
