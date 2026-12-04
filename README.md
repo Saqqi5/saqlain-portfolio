@@ -9,7 +9,6 @@ A modern, responsive personal portfolio website for **Muhammad Saqlain Mushtaq**
 - Smooth reveal animations
 - Services, portfolio, skills, and experience timeline sections
 - Email-only contact section
-- Download CV button
 - SEO metadata, Open Graph card, robots.txt, and sitemap.xml
 - GitHub Pages and Cloudflare Pages ready
 
