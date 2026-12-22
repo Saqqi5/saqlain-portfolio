@@ -1,9 +1,11 @@
-/* Motion layer for saqlyn.com — GSAP ScrollTrigger reveals/parallax, and
-   a lazy-loaded Three.js hero wireframe. Vanilla, no bundler.
+/* Motion layer for portfolio.saqlyn.com — in-page anchors and a lazy-loaded
+   Three.js hero wireframe (the one hero moment). Vanilla, no bundler.
    NOTE (2026-12-01): Lenis smooth scroll was REMOVED — on desktop it made
    wheel scrolling slow and delayed (every scroll took ~1.1s to finish).
    Native scrolling is instant; anchors still jump smoothly via the
-   fallback below. ScrollTrigger / Three.js / aurora are untouched. */
+   fallback below.
+   NOTE (2026-12-22 unslop): hero parallax and footer entrance removed;
+   GSAP ScrollTrigger now only drives the wireframe's scroll rotation. */
 (function () {
   'use strict';
 
@@ -25,27 +27,6 @@
     });
   });
 
-  /* ================= GSAP ScrollTrigger ================= */
-  if (window.gsap && window.ScrollTrigger) {
-    window.gsap.registerPlugin(window.ScrollTrigger);
-    /* Hero background parallax — transform only, never opacity, and
-       .hero-bg has no .reveal on it, so nothing fights the old system. */
-    window.gsap.to('.hero-bg', {
-      yPercent: 18,
-      ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
-    });
-    /* Footer entrance — .footer-inner has no .reveal / data-fade, so this
-       is the only animation it gets. */
-    window.gsap.from('.footer-inner', {
-      opacity: 0,
-      y: 24,
-      duration: 0.9,
-      ease: 'power2.out',
-      scrollTrigger: { trigger: '.footer', start: 'top 92%' }
-    });
-  }
-
   /* ================= Three.js hero wireframe (lazy) ================= */
   var hero = document.querySelector('.hero');
   var mount = document.querySelector('.hero-3d');
@@ -53,8 +34,8 @@
 
   function themeColors() {
     return document.documentElement.dataset.theme === 'light'
-      ? { outer: 0x0284c7, inner: 0x7c3aed }   /* deeper blues on light bg */
-      : { outer: 0x38bdf8, inner: 0xa78bfa };  /* brand sky -> violet */
+      ? { outer: 0x0b7a5c, inner: 0x8aa79a }   /* deep accent on light bg */
+      : { outer: 0x20c997, inner: 0x5f7a6e };  /* Saqlyn signal green + muted ink */
   }
 
   var started = false;
@@ -99,6 +80,7 @@
 
       /* Scroll-driven rotation: one full turn across the hero scroll. */
       if (window.gsap && window.ScrollTrigger) {
+        window.gsap.registerPlugin(window.ScrollTrigger);
         window.gsap.to(group.rotation, {
           y: '+=6.283',
           ease: 'none',
