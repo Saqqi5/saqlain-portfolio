@@ -33,12 +33,11 @@
 //   exposed the VM/tunnel status to anyone. If the form ever stops
 //   working, check the tunnel log on micro-1 instead:
 //   /tmp/cloudflared-quick.log
-// The webhook URL lives in a Cloudflare secret (N8N_WEBHOOK) so it is
-// not visible in the public repo. The hardcoded fallback below is
-// temporary (2026-12-30) and is removed once the secret is set in the
-// Cloudflare dashboard: Workers > saqlain-portfolio > Settings >
-// Variables and Secrets.
-const N8N_WEBHOOK_FALLBACK = 'https://exit-boating-searched-grants.trycloudflare.com/webhook/saqlyn-lead';
+// The webhook URL lives ONLY in a Cloudflare secret (N8N_WEBHOOK,
+// set 2026-12-30) so it is not visible in the public repo. To rotate
+// it (e.g. the Quick Tunnel restarted and the URL changed), update
+// the secret in the dashboard: Workers > saqlain-portfolio >
+// Settings > Variables and Secrets. Never hardcode it here again.
 
 // ---- Per-IP rate limit (soft, in-isolate memory) -------------------
 const RATE_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
@@ -155,7 +154,7 @@ export default {
       }
 
       try {
-        const res = await fetch(env.N8N_WEBHOOK || N8N_WEBHOOK_FALLBACK, {
+        const res = await fetch(env.N8N_WEBHOOK, {
           method: 'POST',
           headers: { 'Content-Type': contentType || 'application/x-www-form-urlencoded' },
           body: raw,
