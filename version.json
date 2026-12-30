@@ -1,1 +1,13 @@
-{"apkUrl":"https://portfolio.saqlyn.com/download/SaqlynDownloader.apk","downloadPage":"https://portfolio.saqlyn.com/download","links":{"channelEnglish":"https://www.youtube.com/@curioussaqlain","channelUrdu":"https://www.youtube.com/@saqlainexplains2","portfolio":"https://portfolio.saqlyn.com","website":"https://saqlyn.com"},"notes":"Saqlyn Downloader v1.4","versionCode":5,"versionName":"1.4"}
+{
+  "apkUrl": "https://portfolio.saqlyn.com/download/SaqlynDownloader.apk",
+  "downloadPage": "https://portfolio.saqlyn.com/download",
+  "links": {
+    "channelEnglish": "https://www.youtube.com/@curioussaqlain",
+    "channelUrdu": "https://www.youtube.com/@saqlainexplains2",
+    "portfolio": "https://portfolio.saqlyn.com",
+    "website": "https://saqlyn.com"
+  },
+  "notes": "Saqlyn Downloader v1.5 — auto-update + engine self-update",
+  "versionCode": 6,
+  "versionName": "1.5"
+}
