@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Video Downloader — Download | Saqlyn Digital Services</title>
+  <meta name="description" content="Download Video Downloader for Android — save videos from TikTok, Instagram, Facebook and YouTube straight to your phone. Version 1.4, 28.3 MB." />
+  <link rel="canonical" href="https://portfolio.saqlyn.com/download" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Video Downloader — Download" />
+  <meta property="og:description" content="Save videos from TikTok, Instagram, Facebook and YouTube straight to your Android phone." />
+  <meta property="og:url" content="https://portfolio.saqlyn.com/download" />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    /* Match the main site theme before first paint (same key as script.js). */
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('saqlyn-theme'); } catch (e) {}
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <style>
+    .download-main { padding: 4.5rem 0 5rem; }
+    .download-card {
+      max-width: 640px;
+      margin: 0 auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 2.5rem;
+      text-align: center;
+    }
+    .download-card h1 { font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem); letter-spacing: -0.01em; line-height: 1.15; margin: 0 0 0.75rem; }
+    .download-card .lead { color: var(--muted); margin: 0 0 1.75rem; }
+    .download-meta {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;
+      margin: 0 0 2rem; padding: 0; list-style: none;
+    }
+    .download-meta li {
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 0.35rem 0.85rem; font-size: 0.9rem; color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .download-btn { font-size: 1.05rem; padding: 1rem 2.25rem; }
+    .download-note { color: var(--muted); font-size: 0.92rem; margin: 1.75rem 0 0; }
+    .download-hash {
+      color: var(--muted); font-size: 0.78rem; margin: 1rem 0 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      overflow-wrap: anywhere;
+    }
+    .download-back { display: inline-block; margin-top: 2rem; color: var(--brand); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="logo" href="./" aria-label="Saqlyn Digital Services home">
+        <span class="logo-mark">S</span>
+        <span><strong>Saqlyn</strong><small>Digital Services</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-menu" id="nav-menu">
+        <a href="./#about">About</a>
+        <a href="./#services">Services</a>
+        <a href="./#portfolio">Portfolio</a>
+        <a href="https://saqlyn.com/blog/" target="_blank" rel="noopener">Blog</a>
+        <a href="./apps">Apps</a>
+        <a href="./#contact">Contact</a>
+        <button class="theme-toggle" type="button" aria-label="Switch theme"><span class="theme-icon">☾</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="download-main">
+    <div class="container">
+      <section class="download-card" aria-labelledby="download-title">
+        <p class="eyebrow">Saqlyn app</p>
+        <h1 id="download-title">Video Downloader</h1>
+        <p class="lead">Save videos from TikTok, Instagram, Facebook and YouTube straight to your Android phone.</p>
+        <ul class="download-meta">
+          <li>Version 1.4</li>
+          <li>28.3 MB</li>
+          <li>Android APK</li>
+        </ul>
+        <a class="btn primary download-btn" href="https://portfolio.saqlyn.com/download/SaqlynDownloader.apk">Download APK</a>
+        <p class="download-note">Android may ask you to allow installs from your browser — that is normal for an APK installed outside the Play Store.</p>
+        <p class="download-hash">SHA-256: c3f9fa4c9b10497d1a309e11b1d36a58871129c8db2f3aee6e6ed14406d28cb9</p>
+        <a class="download-back" href="./">← Back to portfolio</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bar">
+      <p>© <span id="year">2026</span> Saqlyn Digital Services. All rights reserved.</p>
+      <a href="./privacy.html">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    var navToggle = document.querySelector('.nav-toggle');
+    var navMenu = document.getElementById('nav-menu');
+    navToggle.addEventListener('click', function () {
+      var open = navMenu.classList.toggle('open');
+      navToggle.classList.toggle('active', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.querySelector('.theme-toggle').addEventListener('click', function () {
+      var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('saqlyn-theme', next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

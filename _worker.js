@@ -170,6 +170,20 @@ export default {
       }
     }
 
+    // Stable APK URL for the Saqlyn Downloader app + download page.
+    // The file itself lives as a GitHub Release asset (fixed tag
+    // "downloader", fixed filename) because the APK is too large for
+    // Workers static assets; this redirect keeps the public URL on our
+    // own domain and unchanged across versions. Updating the app =
+    // replace the release asset + bump /version.json. Nothing here
+    // changes unless the hosting moves.
+    if (url.pathname === '/download/SaqlynDownloader.apk') {
+      return Response.redirect(
+        'https://github.com/Saqqi5/saqlain-portfolio/releases/download/downloader/SaqlynDownloader.apk',
+        302,
+      );
+    }
+
     return env.ASSETS.fetch(request);
   },
 };

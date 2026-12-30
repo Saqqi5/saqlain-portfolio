@@ -8,4 +8,12 @@
     <loc>https://portfolio.saqlyn.com/privacy.html</loc>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://portfolio.saqlyn.com/download</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://portfolio.saqlyn.com/apps</loc>
+    <priority>0.7</priority>
+  </url>
 </urlset>

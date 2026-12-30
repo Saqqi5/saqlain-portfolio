@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Apps — Download | Saqlyn Digital Services</title>
+  <meta name="description" content="Android apps built by Saqlyn Digital Services — download Video Downloader and more, straight from the maker." />
+  <link rel="canonical" href="https://portfolio.saqlyn.com/apps" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="My Apps — Saqlyn Digital Services" />
+  <meta property="og:description" content="Android apps built by Saqlyn Digital Services, free to download." />
+  <meta property="og:url" content="https://portfolio.saqlyn.com/apps" />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    /* Match the main site theme before first paint (same key as script.js). */
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('saqlyn-theme'); } catch (e) {}
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <style>
+    .apps-main { padding: 4.5rem 0 5rem; }
+    .apps-head { max-width: 720px; margin-bottom: 2.5rem; }
+    .apps-head h1 { font-weight: 600; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.01em; line-height: 1.15; margin: 0 0 0.75rem; }
+    .apps-head p { color: var(--muted); margin: 0; }
+    .app-list { display: grid; gap: 1rem; }
+    .app-card {
+      display: flex; align-items: center; gap: 1.5rem;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--surface); padding: 1.5rem;
+    }
+    .app-tile {
+      flex: 0 0 auto; width: 64px; height: 64px; border-radius: 14px;
+      display: grid; place-items: center;
+      background: var(--brand); color: var(--on-brand);
+      font-size: 1.6rem; font-weight: 700;
+    }
+    .app-info { flex: 1 1 auto; min-width: 0; }
+    .app-info h2 { font-weight: 600; font-size: 1.3rem; margin: 0 0 0.35rem; }
+    .app-info p { color: var(--muted); margin: 0 0 0.75rem; }
+    .app-meta {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin: 0; padding: 0; list-style: none;
+    }
+    .app-meta li {
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 0.25rem 0.75rem; font-size: 0.85rem; color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .app-actions { flex: 0 0 auto; display: grid; gap: 0.6rem; justify-items: stretch; text-align: center; }
+    .app-details { color: var(--brand); font-weight: 600; font-size: 0.95rem; }
+    .apps-note { color: var(--muted); font-size: 0.92rem; margin-top: 2rem; }
+    @media (max-width: 640px) {
+      .app-card { flex-direction: column; align-items: flex-start; }
+      .app-actions { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="logo" href="./" aria-label="Saqlyn Digital Services home">
+        <span class="logo-mark">S</span>
+        <span><strong>Saqlyn</strong><small>Digital Services</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-menu" id="nav-menu">
+        <a href="./#about">About</a>
+        <a href="./#services">Services</a>
+        <a href="./#portfolio">Portfolio</a>
+        <a href="https://saqlyn.com/blog/" target="_blank" rel="noopener">Blog</a>
+        <a href="./apps" aria-current="page">Apps</a>
+        <a href="./#contact">Contact</a>
+        <button class="theme-toggle" type="button" aria-label="Switch theme"><span class="theme-icon">☾</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="apps-main">
+    <div class="container">
+      <div class="apps-head">
+        <p class="eyebrow">Saqlyn apps</p>
+        <h1>My Apps</h1>
+        <p>Android apps I build, free to download — straight from the maker, no middleman.</p>
+      </div>
+
+      <div class="app-list">
+        <article class="app-card">
+          <div class="app-tile" aria-hidden="true">V</div>
+          <div class="app-info">
+            <h2>Video Downloader</h2>
+            <p>Save videos from TikTok, Instagram, Facebook and YouTube straight to your phone.</p>
+            <ul class="app-meta">
+              <li>Version 1.4</li>
+              <li>28.3 MB</li>
+              <li>Android APK</li>
+            </ul>
+          </div>
+          <div class="app-actions">
+            <a class="btn primary" href="https://portfolio.saqlyn.com/download/SaqlynDownloader.apk">Download</a>
+            <a class="app-details" href="./download">Details</a>
+          </div>
+        </article>
+        <!-- Nayi app yahan add hogi: upar wala card copy karke naam, tafseel,
+             version, size aur download link badal do. -->
+      </div>
+
+      <p class="apps-note">Android may ask you to allow installs from your browser — that is normal for an APK installed outside the Play Store.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bar">
+      <p>© <span id="year">2026</span> Saqlyn Digital Services. All rights reserved.</p>
+      <a href="./privacy.html">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    var navToggle = document.querySelector('.nav-toggle');
+    var navMenu = document.getElementById('nav-menu');
+    navToggle.addEventListener('click', function () {
+      var open = navMenu.classList.toggle('open');
+      navToggle.classList.toggle('active', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.querySelector('.theme-toggle').addEventListener('click', function () {
+      var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('saqlyn-theme', next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
