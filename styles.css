@@ -428,3 +428,6 @@ a.portfolio-card { display: block; }
 
 /* Film grain (hero + footer) */
 .hero { overflow: hidden; }
+
+.mockup-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mockup-photo::after { content: none; }
