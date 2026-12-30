@@ -173,15 +173,30 @@ export default {
     // Stable APK URL for the Saqlyn Downloader app + download page.
     // The file itself lives as a GitHub Release asset (fixed tag
     // "downloader", fixed filename) because the APK is too large for
-    // Workers static assets; this redirect keeps the public URL on our
-    // own domain and unchanged across versions. Updating the app =
+    // Workers static assets. The Worker STREAMS it through instead of
+    // redirecting (2026-12-30, Saqlain's order) so visitors only ever
+    // see portfolio.saqlyn.com, never github.com. Updating the app =
     // replace the release asset + bump /version.json. Nothing here
     // changes unless the hosting moves.
     if (url.pathname === '/download/SaqlynDownloader.apk') {
-      return Response.redirect(
-        'https://github.com/Saqqi5/saqlain-portfolio/releases/download/downloader/SaqlynDownloader.apk',
-        302,
-      );
+      try {
+        const upstream = await fetch(
+          'https://github.com/Saqqi5/saqlain-portfolio/releases/download/downloader/SaqlynDownloader.apk',
+          { redirect: 'follow' },
+        );
+        if (!upstream.ok || !upstream.body) {
+          return new Response('Download temporarily unavailable.', { status: 502 });
+        }
+        const headers = new Headers();
+        headers.set('Content-Type', 'application/vnd.android.package-archive');
+        headers.set('Content-Disposition', 'attachment; filename="SaqlynDownloader.apk"');
+        const len = upstream.headers.get('content-length');
+        if (len) headers.set('Content-Length', len);
+        headers.set('Cache-Control', 'no-store');
+        return new Response(upstream.body, { status: 200, headers });
+      } catch {
+        return new Response('Download temporarily unavailable.', { status: 502 });
+      }
     }
 
     return env.ASSETS.fetch(request);
