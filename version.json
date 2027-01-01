@@ -7,7 +7,7 @@
     "portfolio": "https://portfolio.saqlyn.com",
     "website": "https://saqlyn.com"
   },
-  "notes": "Saqlyn Downloader v1.6 — cleaner home screen",
-  "versionCode": 7,
-  "versionName": "1.6"
+  "notes": "Saqlyn Downloader v1.8 — Facebook login, ab Facebook videos bhi download",
+  "versionCode": 9,
+  "versionName": "1.8"
 }
